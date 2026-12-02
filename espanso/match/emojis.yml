@@ -1,6 +1,8 @@
 matches:
   - trigger: ";love"
     replace: "\u2764\uFE0f" # ❤️
+  - trigger: ";kiss"
+    replace: "\U0001F618" # 😘
   - trigger: ";lol"
     replace: "😂"
   - trigger: ";fire"
