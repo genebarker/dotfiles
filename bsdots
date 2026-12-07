@@ -3,7 +3,7 @@
 # exit script immediately on non-zero status
 set -e
 
-VERSION="1.1.1"
+VERSION="1.2.0"
 
 DOTFILE_FOLDER="$HOME/dotfiles"
 BASE_DOTFILES=( vimrc ideavimrc vrapperrc tmux.conf )
@@ -17,6 +17,9 @@ MACOS_DIR_MAPPINGS=(
     "karabiner:$HOME/.config/karabiner"
 )
 LINUX_DIR_MAPPINGS=()
+WINDOWS_DIR_MAPPINGS=(
+    "espanso:$HOME/.config/espanso"
+)
 
 # Explicit source:target file mappings (source relative to DOTFILE_FOLDER, target is full path)
 BASE_DOTFILE_MAPPINGS=(
@@ -204,6 +207,9 @@ link_dir_mappings() {
     if [ "$(uname)" == "Darwin" ]
     then
         process_dir_mapping_list "${MACOS_DIR_MAPPINGS[@]}"
+    elif [ "$MSYSTEM" == "MINGW64" ]
+    then
+        process_dir_mapping_list "${WINDOWS_DIR_MAPPINGS[@]}"
     else
         process_dir_mapping_list "${LINUX_DIR_MAPPINGS[@]}"
     fi
@@ -219,7 +225,8 @@ process_dir_mapping_list() {
             echo ".. skipping $target_dir (already linked to $source_dir)"
             continue
         fi
-        if [ -d "$target_dir" ] && [ ! -L "$target_dir" ]; then
+        if [ "$MSYSTEM" != "MINGW64" ] && [ -d "$target_dir" ] \
+                && [ ! -L "$target_dir" ]; then
             show_error "Target $target_dir is a real directory. Remove it manually first."
             continue
         fi
@@ -231,7 +238,8 @@ link_item() {
     local source_item=$1
     local target_item=$2
     if [ "$MSYSTEM" == "MINGW64" ] ; then
-        cp -r "$source_item" "$target_item"
+        mkdir -p "$target_item"
+        cp -r "$source_item/." "$target_item"
         echo ".. copied $source_item to $target_item"
         return
     fi
