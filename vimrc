@@ -296,7 +296,7 @@ if !empty($TMUX) && empty(&t_fe)
 endif
 
 " reload buffers changed outside vim (e.g. by Jaz) on return
-autocmd vimrc FocusGained,BufEnter,CursorHold * silent! checktime
+autocmd vimrc FocusGained,BufEnter,CursorHold * ++nested silent! checktime
 
 " fire CursorHold quickly (default 4s) so git signs and outside
 " edits show up almost at once
