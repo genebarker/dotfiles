@@ -3,7 +3,7 @@
 # exit script immediately on non-zero status
 set -e
 
-VERSION="1.2.0"
+VERSION="1.3.0"
 
 DOTFILE_FOLDER="$HOME/dotfiles"
 BASE_DOTFILES=( vimrc ideavimrc vrapperrc tmux.conf )
@@ -29,6 +29,11 @@ BASE_DOTFILE_MAPPINGS=(
 )
 MACOS_DOTFILE_MAPPINGS=( "tridactylrc:$HOME/.config/tridactyl/tridactylrc" )
 LINUX_DOTFILE_MAPPINGS=()
+# Store package dir; the suffix is Microsoft's fixed publisher hash
+WT_STATE_DIR="$HOME/AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState"
+WINDOWS_DOTFILE_MAPPINGS=(
+    "windows-terminal/settings.json:$WT_STATE_DIR/settings.json"
+)
 
 SCRIPT_FILENAME="$(basename ${BASH_SOURCE})"
 
@@ -186,6 +191,9 @@ link_dotfile_mappings() {
     if [ "$(uname)" == "Darwin" ]
     then
         process_dotfile_mapping_list "${MACOS_DOTFILE_MAPPINGS[@]}"
+    elif [ "$MSYSTEM" == "MINGW64" ]
+    then
+        process_dotfile_mapping_list "${WINDOWS_DOTFILE_MAPPINGS[@]}"
     else
         process_dotfile_mapping_list "${LINUX_DOTFILE_MAPPINGS[@]}"
     fi
