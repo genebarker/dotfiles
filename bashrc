@@ -38,7 +38,6 @@ PATH=${PATH%:}
 # refresh dotfile links on Windows (skip in Claude Code sessions)
 if [ "$MSYSTEM" == "MINGW64" ] && [ -z "$CLAUDECODE" ] ; then
     $HOME/dotfiles/bsdots -b
-    cd ~
 fi
 
 # allow aliases to be sudo'ed
@@ -326,6 +325,12 @@ PROMPT_DIRTRIM=3
 
 # save history on each command, so new panes see every pane's history
 PROMPT_COMMAND="history -a; update_prompt"
+
+# tell Windows Terminal the cwd, so duplicated panes open here
+if [[ $MSYSTEM == MINGW64 ]]; then
+    PROMPT_COMMAND+="; report_cwd_to_wt"
+    report_cwd_to_wt() { printf '\e]9;9;%s\e\\' "$(cygpath -w "$PWD")"; }
+fi
 
 # show sysinfo in interactive shells
 if [[ $- == *i* ]] && command -v fastfetch >/dev/null 2>&1; then
