@@ -23,7 +23,7 @@ fight the Vimari Safari extension?
   in regular Safari with Vimari on, raised via
   `open-rsvd-safari-window.sh <host>`.
   - GitHub (Warp-G), Google Calendar (Warp-K), Google Voice (Warp-9),
-    YouTube (Warp-Y).
+    YouTube (Warp-Y), VirtualPostMail (Warp-M, second tap).
 
 ### Reserved-window scripts
 

@@ -1277,7 +1277,7 @@
                         ]
                     },
                     {
-                        "description": "Warp-M to open Google Mail",
+                        "description": "Warp-M to toggle Google Mail and Postal Mail",
                         "manipulators": [
                             {
                                 "conditions": [
@@ -1288,7 +1288,7 @@
                                     }
                                 ],
                                 "from": { "key_code": "m" },
-                                "to": [{ "shell_command": "open ~/Applications/Gmail.app" }],
+                                "to": [{ "shell_command": "~/dotfiles/karabiner/toggle-mail.sh" }],
                                 "type": "basic"
                             }
                         ]
