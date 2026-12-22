@@ -25,14 +25,11 @@ fight the Vimari Safari extension?
   - GitHub (Warp-G), Google Calendar (Warp-K), Google Voice (Warp-9),
     YouTube (Warp-Y), VirtualPostMail (Warp-M, second tap).
 
-### Reserved-window scripts
+### Reserved-window script
 
 - `open-rsvd-safari-window.sh <host>` -- finds the Safari window whose
   first tab matches `<host>` and raises it, or opens a new one if none
   found.
-- `open-non-rsvd-safari-window.sh` -- raises a Safari window that is *not*
-  one of the reserved hosts. Its `reservedHosts` list should be kept in
-  sync with the hosts driven through `open-rsvd-safari-window.sh`.
 
 ### Why Safari for this, not Firefox
 
