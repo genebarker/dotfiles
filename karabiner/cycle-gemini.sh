@@ -1,7 +1,6 @@
 #!/bin/bash
 
 # List of AI chat apps/sites
-# apps=("Gemini" "NotebookLM" "Grok")
 apps=("Gemini" "Grok")
 state_file="$HOME/.config/gemini-cycle.app"
 
@@ -30,7 +29,6 @@ open_app() {
       open -a Gemini
       restore_app_window "Gemini"
       ;;
-    NotebookLM) ~/dotfiles/karabiner/open-rsvd-safari-window.sh notebooklm.google.com ;;
     Grok) ~/dotfiles/karabiner/open-rsvd-safari-window.sh grok.com ;;
   esac
 }
@@ -38,13 +36,11 @@ open_app() {
 # Get the frontmost app
 FRONTAPP=$(osascript -e 'tell application "System Events" to get name of first process whose frontmost is true')
 
-# Determine current position (NotebookLM and Grok show up as Safari)
+# Determine current position (Grok shows up as Safari)
 current="$FRONTAPP"
 if [ "$FRONTAPP" = "Safari" ]; then
   FRONTURL=$(osascript -e 'tell application "Safari" to get URL of front document')
-  if [[ "$FRONTURL" == *"notebooklm.google.com"* ]]; then
-    current="NotebookLM"
-  elif [[ "$FRONTURL" == *"grok.com"* ]]; then
+  if [[ "$FRONTURL" == *"grok.com"* ]]; then
     current="Grok"
   fi
 fi

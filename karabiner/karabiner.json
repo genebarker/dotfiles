@@ -1141,7 +1141,7 @@
                         ]
                     },
                     {
-                        "description": "Warp-C to cycle Gemini Chat, NotebookLM, and Grok (i = dvorak c)",
+                        "description": "Warp-C to cycle Gemini Chat and Grok (i = dvorak c)",
                         "manipulators": [
                             {
                                 "conditions": [
