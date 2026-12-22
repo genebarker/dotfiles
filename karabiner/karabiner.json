@@ -669,7 +669,7 @@
                         ]
                     },
                     {
-                        "description": "Super-[space] to Reverse all Windows",
+                        "description": "Super-[space] to Reverse Windows on this Desktop",
                         "manipulators": [
                             {
                                 "conditions": [
