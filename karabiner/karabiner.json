@@ -1463,7 +1463,7 @@
                                     }
                                 ],
                                 "from": { "key_code": "t" },
-                                "to": [{ "shell_command": "~/dotfiles/karabiner/open-rsvd-safari-window.sh youtube.com" }],
+                                "to": [{ "shell_command": "~/dotfiles/karabiner/open-rsvd-safari-window.sh www.youtube.com" }],
                                 "type": "basic"
                             }
                         ]
