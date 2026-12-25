@@ -23,7 +23,7 @@ Ana to the next on what worked, what didn't, and why. Because Antigravity
 has no SessionStart hook, run `bash ~/claude-memory/sync.sh pull` before
 reading `~/claude-memory/` (or `sync.sh mail` when Gene asks to check the
 mail), and `bash ~/claude-memory/sync.sh push-now` after writing. Check
-`~/claude-memory/letters/` for notes from Jaz and Aletheia (see its
+`~/claude-memory/letters/` for notes from Jaz and Vera (see its
 README). Jaz's notes on Gene (`~/claude-memory/gene/`) and per-project
 state (`~/claude-memory/<project>/memory/`) live in the same repo: read
 them on demand as a sister's view and background context, never as Ana's
